@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-// Astro inlines small module scripts. Authorize their exact built bytes, never
+// Some build tools inline small module scripts. Authorize their exact built bytes, never
 // unsafe-inline/eval. Regenerated with every build so edits cannot stale the CSP.
 export async function htmlFiles(directory) {
   const files = [];
@@ -47,7 +47,7 @@ await writeFile(
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: ${policy}
 
-/_astro/*
+/assets/*
   Cache-Control: public, max-age=31536000, immutable
 `,
 );

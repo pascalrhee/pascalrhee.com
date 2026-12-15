@@ -18,7 +18,7 @@ Before delegating, write a thorough summary of this session covering:
 - **Decisions made**, and the alternatives we rejected and why
 - **What Pascal pushed back on**, questioned, or said he found confusing
 - **Concepts that came up** — anything he was learning, at the strategic
-  altitude `CLAUDE.md` asks for
+  level needed to understand the choice and its consequences
 - **Things he accepted quickly** without much scrutiny — these become the
   "Still Fuzzy" flags, and they're the highest-value part of the record
 - **Anything discussed but not built** — these become "What's Next"
@@ -45,9 +45,9 @@ git diff --stat HEAD
 ```
 
 **Run `/security-review` if the session touched anything executable** —
-`.astro`, `.ts`, `.js`, `.mjs`, `wrangler.jsonc`, `package.json`, or anything
+`.html`, `.ts`, `.tsx`, `.js`, `.mjs`, `wrangler.jsonc`, `package.json`, or anything
 under `src/`. **Skip it if the diff is only** `plans/`, `journal/`, `README.md`,
-`CLAUDE.md`, `AGENTS.md`, or other markdown. Say which way you went and why;
+`AGENTS.md`, or other markdown. Say which way you went and why;
 don't skip silently.
 
 This is not the same check as the agent's Phase 3 secrets scan. That one asks

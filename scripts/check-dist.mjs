@@ -16,10 +16,50 @@ const expected = ['index.html', 'about/index.html', 'projects/index.html'];
 for (const page of expected)
   assert.ok(existsSync(join('dist', page)), `Missing route: ${page}`);
 assert.equal(pages.length, expected.length, 'Unexpected published HTML route');
+const menu = readFileSync('dist/index.html', 'utf8');
+const slots = [...menu.matchAll(/<li\b[^>]*\bdata-channel-slot\b[^>]*>/g)];
+assert.equal(slots.length, 12, 'Home must render twelve equal channel slots');
+const tileLinks = [...menu.matchAll(/<a\b([^>]*\bdata-console-tile\b[^>]*)>/g)];
+const destinations = [
+  '/about/',
+  '/projects/',
+  'https://www.linkedin.com/in/jprhee/',
+  'https://github.com/pascalrhee',
+  '/about/#beyond-work',
+  '/#blog-preview',
+];
+assert.equal(
+  tileLinks.length,
+  destinations.length,
+  'Home must link all six portfolio channels',
+);
+for (const [index, href] of destinations.entries()) {
+  assert.ok(
+    tileLinks[index][1].includes(`href="${href}"`),
+    `Channel link ${href}`,
+  );
+}
+assert.ok(
+  menu.indexOf('data-console-clock') > slots.at(-1).index,
+  'Home clock belongs below the channel grid',
+);
 assert.ok(
   !existsSync('dist/writing'),
   'Removed Writing pages must not be published',
 );
+const projectsPage = readFileSync('dist/projects/index.html', 'utf8');
+for (const id of [
+  'personal-site',
+  'edge-counter',
+  'personal-assistant',
+  'simulation-games',
+]) {
+  assert.match(
+    projectsPage,
+    new RegExp(`<article\\b[^>]*\\sid="${id}"`),
+    `Projects bookmark #${id} must target its own project card`,
+  );
+}
 const redirects = readFileSync('dist/_redirects', 'utf8');
 assert.ok(redirects.includes('/writing /about/ 301'));
 assert.ok(redirects.includes('/writing/* /about/ 301'));
@@ -45,15 +85,12 @@ for (const path of pages) {
   assert.match(html, /<main[^>]+id="main"/);
   assert.match(html, /href="#main"/);
   assert.match(html, /<title>[^<]+<\/title>/);
-  assert.match(html, /name="description" content="[^"<>]+"/);
+  assert.match(html, /name="description"\s+content="[^"<>]+"/);
   assert.ok(
     html.includes(`rel="canonical" href="${base}${route}"`),
     `${route}: canonical`,
   );
-  assert.ok(
-    !/<(?:astro-island|iframe)\b/i.test(html),
-    `${route}: unexpected client framework/embed`,
-  );
+  assert.ok(!/<iframe\b/i.test(html), `${route}: unexpected iframe`);
   assert.ok(
     !/\son\w+=/i.test(html),
     `${route}: inline event handler violates CSP`,

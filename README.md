@@ -1,65 +1,40 @@
 # pascalrhee.com
 
-Pascal Rhee’s personal website. Live at [pascalrhee.com](https://pascalrhee.com).
-
-## Architecture
-
-- Astro builds three static HTML routes; no React runtime, client framework, or public Astro server.
-- Shared layouts and small Astro components, scoped component styles and a global design system.
-- Cloudflare Workers Assets serves the output. The Worker retires old `/api/*` routes with HTTP 410; it does not access KV. Existing KV data/binding is retained, untouched.
-- Fonts are self-hosted. Adapted UI components and their original MIT licenses/provenance are in `vendor/21st/`.
-- `scripts/security-headers.mjs` generates a CSP from the exact built inline-script bytes. Inline styles remain allowed for generated CSS and interactive styles; inline scripts and eval are not broadly allowed.
+React/Vite console portfolio preview. The menu, date and time formatter, and experience timeline are adapted from [Tobias Echenique’s portfolio](https://github.com/tobieche110/wii-portfolio/tree/cd9a1778a6e35b7a2304caae8794aa69ea859e64) under its [MIT license](public/licenses/tobias-echenique-mit.txt).
 
 ## Development
 
-Use the Node version in `.nvmrc` (22, at least 22.12).
+Use Node 22.19 or later for the release tools.
 
 ```sh
 npm ci
 npm run setup:hooks
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
-Astro preview is for the static interface. Test Worker routing and security headers with `npx wrangler dev`; this uses local bindings unless explicitly configured otherwise.
+Open the local URL printed by Vite. The preview has a twelve-slot desktop dashboard and sample content on the Career and Projects pages. Tile and case-study copy lives in `src/portfolio.ts`. To add your own images, place them under `public/images/portfolio/` and set `image.src` to a path such as `/images/portfolio/project.webp`, with an appropriate `image.alt`.
 
-## Verification before a push
+This source adaptation lives on a preview branch of the existing portfolio repository. Vite renders the React components into three static HTML pages. The browser enhances those pages with local time, optional original audio, and panel transitions. Regular links and readable content work before the browser script loads.
+
+## Preview and release
+
+Run the required checks on the final revision before pushing.
 
 ```sh
-npm run format
+npm ci
 npm run verify:release
 npx wrangler deploy --dry-run
 ```
 
-`verify` runs formatting, a narrow secret-pattern guard, Astro/TypeScript diagnostics, a fresh static build, interaction/API tests, route/semantic/link checks, CSP-hash checks, and HTML/JavaScript size budgets. `verify:release` also requires the dependency audit to pass at high severity. A failed/unavailable audit blocks release; review the cause rather than bypassing the gate.
+Push the task branch and open a draft pull request to review the diff and GitHub checks. Review the Cloudflare branch preview when its build completes. A separately approved merge to `main` triggers the production build for [pascalrhee.com](https://pascalrhee.com/).
 
-For each change, write acceptance criteria before implementation and record command results plus remaining limitations in the PR. UI changes additionally require desktop/mobile, keyboard navigation, reduced motion, JavaScript-disabled navigation and browser-console checks. Automated DOM checks are not a full accessibility audit or a substitute for visual review.
-
-GitHub Actions runs the same gate on PRs and main with read-only permissions. Main is protected: changes require a pull request, the GitHub Actions `verify` check, and an up-to-date branch. Admin bypass, force pushes, and branch deletion are disabled. Run `npm run setup:hooks` once per clone to install the checked-in pre-push hook. It requires a clean tree, checks that the pushed revision is HEAD, and runs the release gate. Hooks can be bypassed; server-side branch protection remains the stronger control.
-
-## Deployment
-
-Main is connected to Cloudflare Workers Builds and auto-deploys. Do not push/merge unreviewed main changes.
-
-```sh
-npm run deploy
-```
-
-Wrangler's custom build hook runs `npm run verify:release` before packaging/upload, including when Cloudflare invokes `npx wrangler deploy` directly. This prevents deployment after a failing gate rather than depending on a separate CI job to finish first. Do not bypass the custom build verification.
-
-After release, verify the exact remote commit, the Cloudflare build outcome, all three live routes and retired Writing redirects, security headers, retired API status, and browser interactions. A successful local build or Git push alone is not deployment confirmation.
-
-## Dependency policy
-
-Use the committed lockfile and `npm ci`; review dependency updates rather than using `npm audit fix --force`. The `sharp: 0.35.5` override patches GHSA-wq5f-xc86-pv6w in the development-only Wrangler/Miniflare image tooling. Remove it when upstream's dependency includes the fix, and retest. None of these image-processing packages is deployed as an Astro server.
+Cloudflare serves Vite's `dist/` output. The Worker still responds with HTTP 410 for retired API routes. The build generates the security headers and verifies the route, redirect, link, and asset budgets. Check the exact commit and hosted build, then test the live routes after an authorized release.
 
 ## Layout
 
-- `src/pages/`: routes and content
-- `src/layouts/`: common shells
-- `src/components/`: small UI components
-- `src/styles/global.css`: design system/responsive styles
-- `src/worker/index.ts`: static fallback and retired API response
-- `tests/`: interaction and Worker tests
-- `scripts/`: build/release checks
-- `vendor/`: upstream UI sources/licenses, excluded from typechecking
-- `journal/`, `plans/`: historical project notes
+- `src/components/MainMenu.tsx` and `src/components/MmFooter.tsx` hold the dashboard adapted from the upstream project.
+- `src/clock.ts` ports the date and time formatter from the upstream footer.
+- `src/components/WorkExperienceView.tsx` adapts the upstream date, timeline node, and experience card layout.
+- `src/App.tsx` and `src/portfolio.ts` hold the static views and replaceable sample content.
+- `scripts/` and `tests/` check the build and Worker.
+- `vendor/21st/` retains the earlier site's upstream source and license records.
