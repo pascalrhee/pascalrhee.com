@@ -45,7 +45,7 @@ git diff --stat HEAD
 ```
 
 **Run `/security-review` if the session touched anything executable** —
-`.astro`, `.ts`, `.js`, `.mjs`, `wrangler.jsonc`, `package.json`, or anything
+`.html`, `.ts`, `.tsx`, `.js`, `.mjs`, `wrangler.jsonc`, `package.json`, or anything
 under `src/`. **Skip it if the diff is only** `plans/`, `journal/`, `README.md`,
 `AGENTS.md`, or other markdown. Say which way you went and why;
 don't skip silently.

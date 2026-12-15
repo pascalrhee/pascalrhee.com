@@ -66,7 +66,7 @@ unasked.**
 **Background processes.** Check for dev servers still running:
 
 ```
-lsof -ti:4321   # astro dev
+lsof -ti:5173   # Vite dev
 lsof -ti:8787   # wrangler dev
 ```
 
@@ -99,52 +99,29 @@ Then validate the Worker bundle without deploying:
 npx wrangler deploy --dry-run
 ```
 
-This catches worker/config breakage that `astro build` alone misses. It's free
-and doesn't touch production.
+The dry run validates the Worker bundle and configuration locally.
 
 Don't install new dev dependencies just to run a check. Cost discipline and
 "don't add tooling unasked" both apply.
 
-### The local-preview trap
+### Local preview
 
-If you verify anything in a browser, use **`wrangler dev` (port 8787), not
-`astro dev` (port 4321)**. `astro dev` does not run the Worker, so `/api/views`
-404s and the counter silently removes itself — this exact trap already cost one
-session. `npm run dev` and `npm run preview` are both the wrong tool for
-anything touching the API.
+Use `npm run dev` for the Vite preview. For Worker behavior such as Writing
+redirects, response headers, and HTTP 410 on retired API routes, smoke-test
+the site through `npx wrangler dev --local`.
 
 ### Accessibility
 
-Spot-check pages changed this session. This site has specific exposure:
-
-- **Inline SVG diagrams** (the `/about` architecture diagram) need
-  `role="img"` and a `<title>`, or `aria-hidden` plus a text equivalent.
-- **Entrance animations** (`BaseLayout`'s rise-in, the counter's heartbeat
-  `◆`) need a `prefers-reduced-motion` escape hatch.
-- Heading order (no skipped levels), focus-visible styles on links, alt text,
-  and text contrast on the accent orange.
+Check heading order, visible keyboard focus, image alt text and contrast.
+Test the menu with keyboard and touch and confirm the transitions honor the
+visitor’s reduced-motion preference.
 
 Document any accessibility tradeoff and its reason.
 
-### Cost and free-tier limits — a hard constraint, not a preference
+### Usage and costs
 
-The stack is on free tiers with real caps. Current published limits:
-
-| Resource | Free-tier cap |
-|---|---|
-| Workers requests | 100,000/day (resets midnight UTC) |
-| Workers CPU | 10 ms per request |
-| KV reads | 100,000/day |
-| KV writes | 1,000/day (different keys); 1/sec to the same key |
-| KV storage | 1 GB |
-
-The view counter writes to `VIEWS_KV` on page views, so **the 1,000 writes/day
-ceiling is the real constraint — not reads.** If a session changes counter
-behavior, adds a KV write path, or adds anything with usage-based pricing,
-name the number in the journal and flag it in your briefing.
-
-If the session introduced a new service, check its free-tier limits, trial terms,
-and what it would take to switch providers.
+If a change introduces metered usage, record the expected volume and cost
+using current limits from the service provider.
 
 ### Secrets — the repo is PUBLIC
 

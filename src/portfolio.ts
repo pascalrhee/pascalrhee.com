@@ -24,8 +24,7 @@ export const channels: Record<
 export const copy = {
   career:
     'A sample profile about building practical tools and making useful ideas easier to share.',
-  projects:
-    'Three fictional projects that show how future case studies will fit.',
+  projects: 'Fictional projects that show how future case studies will fit.',
   hobbies:
     'Sample interests include street photography, day hikes, and puzzle games.',
   blog: 'A place for future notes on projects, experiments, and things worth sharing.',
@@ -54,6 +53,7 @@ export const experience = [
 ];
 
 interface SampleProject {
+  id: string;
   title: string;
   summary: string;
   image?: Artwork;
@@ -61,18 +61,27 @@ interface SampleProject {
 
 export const projects: SampleProject[] = [
   {
-    title: 'Request dashboard',
+    id: 'personal-site',
+    title: 'Portfolio site',
     summary:
-      'A sample team loses requests across several inboxes. The dashboard gives every request an owner and a visible status.',
+      'A sample home for a designer’s work, with space for a profile and short case studies.',
   },
   {
+    id: 'edge-counter',
+    title: 'Usage dashboard',
+    summary:
+      'A fictional operations team views weekly activity totals to identify busy periods.',
+  },
+  {
+    id: 'personal-assistant',
     title: 'Research notebook',
     summary:
-      'A sample research team needs to compare interviews. The workspace groups findings and links each observation to its source.',
+      'A sample research tool organizes notes and links each observation to its source.',
   },
   {
-    title: 'Intake form',
+    id: 'simulation-games',
+    title: 'Planning simulation',
     summary:
-      'Incomplete briefs delay new projects. The example form puts the essentials in one place and previews the brief before submission.',
+      'An example simulation lets players test how scheduling choices affect wait times.',
   },
 ];

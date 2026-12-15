@@ -54,9 +54,10 @@ for (const id of [
   'personal-assistant',
   'simulation-games',
 ]) {
-  assert.ok(
-    projectsPage.includes(`id="${id}"`),
-    `Missing Projects bookmark #${id}`,
+  assert.match(
+    projectsPage,
+    new RegExp(`<article\\b[^>]*\\sid="${id}"`),
+    `Projects bookmark #${id} must target its own project card`,
   );
 }
 const redirects = readFileSync('dist/_redirects', 'utf8');
