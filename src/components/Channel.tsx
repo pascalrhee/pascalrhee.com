@@ -12,6 +12,7 @@ export function Channel({
     <li className="channel-slot" data-channel-slot>
       <a
         className="channel"
+        id={name === 'blog' ? 'blog-channel' : undefined}
         href={channel.href}
         data-channel={name}
         data-console-tile

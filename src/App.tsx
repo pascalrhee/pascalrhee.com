@@ -1,7 +1,8 @@
 import React from 'react';
 import MainMenu from './components/MainMenu.tsx';
 import { SoundSwitch } from './components/MmFooter.tsx';
-import { channels, copy, experience, projects } from './portfolio.ts';
+import WorkExperienceView from './components/WorkExperienceView.tsx';
+import { channels, copy, projects } from './portfolio.ts';
 
 export type Page = 'home' | 'career' | 'projects';
 
@@ -31,18 +32,7 @@ function ChannelView({ page }: { page: Exclude<Page, 'home'> }) {
       </header>
       {career ? (
         <>
-          <section className="reading" id="experience" tabIndex={-1}>
-            <h2>Experience</h2>
-            <ol className="entries">
-              {experience.map((entry) => (
-                <li className="entry" key={entry.title}>
-                  <p className="period">{entry.period}</p>
-                  <h3>{entry.title}</h3>
-                  <p>{entry.summary}</p>
-                </li>
-              ))}
-            </ol>
-          </section>
+          <WorkExperienceView />
           <section className="reading interests" id="beyond-work" tabIndex={-1}>
             <h2>Hobbies</h2>
             <p>{copy.hobbies}</p>

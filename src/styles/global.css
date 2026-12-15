@@ -334,6 +334,10 @@ button {
   white-space: nowrap;
 }
 
+.clock-meridiem {
+  font-size: 0.7em;
+}
+
 .clock-date {
   font-size: 0.8rem;
 }
@@ -419,6 +423,59 @@ button {
 .period {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.timeline-node {
+  display: none;
+}
+
+.position {
+  color: var(--muted);
+}
+
+@media (min-width: 48rem) {
+  .experience {
+    inline-size: min(56rem, var(--shell));
+  }
+
+  .experience .entries {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .experience .entries::before {
+    position: absolute;
+    inset: 2.72rem 1.25rem auto;
+    block-size: 1px;
+    background: #9aafbe;
+    content: '';
+  }
+
+  .experience .entry {
+    padding: 0;
+    border: 0;
+  }
+
+  .timeline-node {
+    position: relative;
+    display: block;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    margin: 1rem 0 0.8rem 1.25rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #285570;
+    box-shadow: 0 0 0 1px #9aafbe;
+  }
+
+  .experience-card {
+    padding: 0.9rem 1rem;
+    border: 1px solid #a6b7c5;
+    border-radius: 0.35rem;
+    background: #f5f9fc;
+  }
 }
 
 .project-entry {

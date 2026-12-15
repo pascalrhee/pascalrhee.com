@@ -34,21 +34,22 @@ export const copy = {
 export const experience = [
   {
     period: '20XX to present',
-    title: 'Current role',
+    title: 'Example Studio',
+    position: 'Current role',
     summary:
-      'Example Studio · Built a shared dashboard to give teams a clear view of their work.',
+      'Built a shared dashboard to give teams a clear view of their work.',
   },
   {
     period: '20XX to 20XX',
-    title: 'Previous role',
-    summary:
-      'Example Lab · Helped turn research notes into clear, usable reports.',
+    title: 'Example Lab',
+    position: 'Previous role',
+    summary: 'Helped turn research notes into clear, usable reports.',
   },
   {
     period: '20XX',
-    title: 'Education',
-    summary:
-      'Program name · A brief description of your coursework or training.',
+    title: 'Program name',
+    position: 'Education',
+    summary: 'A brief description of your coursework or training.',
   },
 ];
 

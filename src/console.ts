@@ -1,16 +1,8 @@
+import { getClockParts } from './clock.ts';
 import { playCue, restoreSound, toggleSound, warmSound } from './sound.ts';
 
-const timeFormat = new Intl.DateTimeFormat(undefined, {
-  hour: 'numeric',
-  minute: '2-digit',
-});
-const dateFormat = new Intl.DateTimeFormat(undefined, {
-  weekday: 'short',
-  month: 'short',
-  day: 'numeric',
-});
-
-const time = document.querySelector('[data-clock-time]');
+const time = document.querySelector('[data-clock-numerals]');
+const meridiem = document.querySelector('[data-clock-meridiem]');
 const date = document.querySelector('[data-clock-date]');
 const grid = document.querySelector<HTMLElement>('[data-channel-grid]');
 const hand = document.querySelector<HTMLElement>('[data-console-hand]');
@@ -20,10 +12,12 @@ let navigationTimer: number | undefined;
 
 function updateClock() {
   window.clearTimeout(clockTimer);
-  if (!time || !date) return;
+  if (!time || !meridiem || !date) return;
   const now = new Date();
-  time.textContent = timeFormat.format(now);
-  date.textContent = dateFormat.format(now);
+  const parts = getClockParts(now);
+  time.textContent = parts.time;
+  meridiem.textContent = parts.meridiem;
+  date.textContent = parts.date;
   clockTimer = window.setTimeout(
     updateClock,
     60_000 - (now.getTime() % 60_000),

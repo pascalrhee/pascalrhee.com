@@ -31,7 +31,7 @@ export default function MainMenu() {
       <section className="reading blog-preview" id="blog-preview" tabIndex={-1}>
         <h2>Blog</h2>
         <p>{copy.blog}</p>
-        <a href="/">Back to channels</a>
+        <a href="/#blog-channel">Back to channels</a>
       </section>
     </>
   );

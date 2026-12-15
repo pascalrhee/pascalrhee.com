@@ -14,6 +14,7 @@ export function SoundSwitch() {
   );
 }
 
+// Adapts the upstream footer's stacked date and split clock display.
 export default function MmFooter() {
   return (
     <footer className="controls">
@@ -25,7 +26,8 @@ export default function MmFooter() {
         aria-label="Local time"
       >
         <span className="clock-time" data-clock-time>
-          --:--
+          <span data-clock-numerals>--:--</span>{' '}
+          <span className="clock-meridiem" data-clock-meridiem></span>
         </span>
         <span className="clock-date" data-clock-date></span>
       </div>
