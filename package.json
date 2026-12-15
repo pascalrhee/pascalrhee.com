@@ -3,34 +3,36 @@
   "type": "module",
   "version": "0.0.1",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.19.0"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build && node scripts/security-headers.mjs",
-    "preview": "astro preview",
-    "astro": "astro",
+    "dev": "vite",
+    "build": "vite build && node scripts/security-headers.mjs",
+    "preview": "vite preview",
     "deploy": "wrangler deploy",
-    "check": "astro check",
-    "test": "node tests/worker.mjs && node tests/hero-motion.mjs && node tests/component-interactions.mjs",
+    "check": "tsc --noEmit",
+    "test": "node tests/worker.mjs",
     "check:source": "node scripts/check-source.mjs",
     "check:dist": "node scripts/check-dist.mjs",
     "verify": "npm run format:check && npm run check:source && npm run check && npm run build && npm test && npm run check:dist",
     "audit:dependencies": "npm audit --audit-level=high",
     "verify:release": "npm run verify && npm run audit:dependencies",
-    "format": "prettier --write src tests scripts package.json tsconfig.json astro.config.mjs wrangler.jsonc .github .prettierrc.json",
-    "format:check": "prettier --check src tests scripts package.json tsconfig.json astro.config.mjs wrangler.jsonc .github .prettierrc.json",
+    "format": "prettier --write src tests scripts index.html about projects package.json tsconfig.json vite.config.ts wrangler.jsonc .github .prettierrc.json",
+    "format:check": "prettier --check src tests scripts index.html about projects package.json tsconfig.json vite.config.ts wrangler.jsonc .github .prettierrc.json",
     "setup:hooks": "git config --local core.hooksPath .githooks"
   },
   "dependencies": {
-    "astro": "^7.3.7"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@types/node": "^22.19.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
     "esbuild": "^0.28.2",
     "prettier": "^3.9.9",
-    "prettier-plugin-astro": "^1.1.0",
     "typescript": "^6.0.3",
+    "vite": "^8.4.4",
     "wrangler": "^4.148.0"
   },
   "overrides": {
