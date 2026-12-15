@@ -16,7 +16,6 @@ function updateSwitches() {
   )) {
     button.hidden = !('AudioContext' in window);
     button.setAttribute('aria-pressed', String(enabled));
-    button.textContent = enabled ? 'Sound on' : 'Sound off';
   }
   if (context && output) {
     output.gain.setValueAtTime(enabled ? 1 : 0, context.currentTime);
@@ -30,6 +29,7 @@ export function restoreSound() {
     // The current page can still supply sound when session storage is blocked.
   }
   updateSwitches();
+  if (navigator.userActivation?.hasBeenActive) warmSound();
 }
 
 export function toggleSound() {
@@ -66,28 +66,37 @@ function schedule(cue: Cue, audio: AudioContext, mixer: GainNode) {
   });
 }
 
-export function playCue(cue: Cue, onActivation = false) {
-  if (!enabled || !('AudioContext' in window)) return false;
-  if (!context && onActivation) {
-    try {
-      context = new AudioContext();
-      output = context.createGain();
-      output.connect(context.destination);
-    } catch {
-      return false;
+function resumeSound() {
+  if (!enabled || !('AudioContext' in window)) return;
+  try {
+    if (!context) {
+      const audio = new AudioContext();
+      const mixer = audio.createGain();
+      mixer.connect(audio.destination);
+      context = audio;
+      output = mixer;
     }
+    if (context.state !== 'running') return context.resume().catch(() => {});
+  } catch {
+    // The page remains usable when the browser cannot initialize audio.
   }
+}
 
+export function warmSound() {
+  void resumeSound();
+}
+
+export function playCue(cue: Cue, onActivation = false) {
+  if (!enabled) return false;
+  const ready = onActivation ? resumeSound() : undefined;
   const audio = context;
   const mixer = output;
   if (!audio || !mixer) return false;
+
   if (audio.state === 'running') {
     schedule(cue, audio, mixer);
-  } else if (onActivation) {
-    void audio
-      .resume()
-      .then(() => schedule(cue, audio, mixer))
-      .catch(() => {});
+  } else if (ready) {
+    void ready.then(() => schedule(cue, audio, mixer));
   } else {
     return false;
   }

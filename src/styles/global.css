@@ -292,8 +292,25 @@ button {
   cursor: pointer;
 }
 
+.sound-switch:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sound-indicator {
+  inline-size: 0.62rem;
+  block-size: 0.62rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
 .sound-switch[aria-pressed='true'] {
   background: #c9edf2;
+}
+
+.sound-switch[aria-pressed='true'] .sound-indicator {
+  background: currentColor;
 }
 
 .clock {

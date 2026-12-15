@@ -9,7 +9,7 @@ export function SoundSwitch() {
       aria-pressed="false"
       hidden
     >
-      Sound off
+      Sound <span className="sound-indicator" aria-hidden="true" />
     </button>
   );
 }

@@ -1,4 +1,4 @@
-import { playCue, restoreSound, toggleSound } from './sound.ts';
+import { playCue, restoreSound, toggleSound, warmSound } from './sound.ts';
 
 const timeFormat = new Intl.DateTimeFormat(undefined, {
   hour: 'numeric',
@@ -79,6 +79,10 @@ document.addEventListener('focusin', (event) => {
   if (tileFrom(event.target)?.matches(':focus-visible')) playCue('focus');
 });
 
+document.addEventListener('keydown', (event) => {
+  if (event.isTrusted) warmSound();
+});
+
 document.addEventListener('click', (event) => {
   const target = event.target;
   if (!(target instanceof Element)) return;
@@ -97,8 +101,10 @@ document.addEventListener('click', (event) => {
     event.ctrlKey ||
     event.shiftKey ||
     event.altKey
-  )
+  ) {
+    if (event.isTrusted) warmSound();
     return;
+  }
 
   if (tile) {
     history.replaceState(
@@ -108,9 +114,13 @@ document.addEventListener('click', (event) => {
   }
   window.clearTimeout(navigationTimer);
   const next = new URL(link.href);
-  if (next.origin !== location.origin) return;
   const played = playCue(tile ? 'open' : 'home', true);
-  if (!played || next.pathname === location.pathname) return;
+  if (
+    !played ||
+    next.origin !== location.origin ||
+    next.pathname === location.pathname
+  )
+    return;
 
   event.preventDefault();
   navigationTimer = window.setTimeout(
@@ -119,24 +129,25 @@ document.addEventListener('click', (event) => {
   );
 });
 
-window.addEventListener('pageshow', (event) => {
-  updateClock();
-  restoreSound();
-  const arrival = performance.getEntriesByType('navigation')[0] as
-    PerformanceNavigationTiming | undefined;
+function restoreChannelFocus() {
   const name = history.state?.portfolioChannel;
-  if (
-    !grid ||
-    typeof name !== 'string' ||
-    (!event.persisted && arrival?.type !== 'back_forward')
-  )
-    return;
+  if (!grid || location.hash || typeof name !== 'string') return;
 
   const tile = [
     ...grid.querySelectorAll<HTMLAnchorElement>('[data-console-tile]'),
   ].find((link) => link.dataset.channel === name);
   tile?.focus({ preventScroll: true });
+}
+
+window.addEventListener('pageshow', (event) => {
+  updateClock();
+  restoreSound();
+  const arrival = performance.getEntriesByType('navigation')[0] as
+    PerformanceNavigationTiming | undefined;
+  if (event.persisted || arrival?.type === 'back_forward')
+    restoreChannelFocus();
 });
+window.addEventListener('popstate', restoreChannelFocus);
 
 window.addEventListener('pagehide', () => {
   window.clearTimeout(clockTimer);

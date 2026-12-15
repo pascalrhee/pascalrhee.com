@@ -47,6 +47,18 @@ assert.ok(
   !existsSync('dist/writing'),
   'Removed Writing pages must not be published',
 );
+const projectsPage = readFileSync('dist/projects/index.html', 'utf8');
+for (const id of [
+  'personal-site',
+  'edge-counter',
+  'personal-assistant',
+  'simulation-games',
+]) {
+  assert.ok(
+    projectsPage.includes(`id="${id}"`),
+    `Missing Projects bookmark #${id}`,
+  );
+}
 const redirects = readFileSync('dist/_redirects', 'utf8');
 assert.ok(redirects.includes('/writing /about/ 301'));
 assert.ok(redirects.includes('/writing/* /about/ 301'));

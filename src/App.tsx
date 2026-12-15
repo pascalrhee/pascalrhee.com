@@ -50,6 +50,14 @@ function ChannelView({ page }: { page: Exclude<Page, 'home'> }) {
         </>
       ) : (
         <section className="reading" id="project-list" tabIndex={-1}>
+          {[
+            'personal-site',
+            'edge-counter',
+            'personal-assistant',
+            'simulation-games',
+          ].map((id) => (
+            <div id={id} key={id} aria-hidden="true" />
+          ))}
           <h2>Sample projects</h2>
           {projects.map((project) => (
             <article className="entry project-entry" key={project.title}>

@@ -4,10 +4,9 @@ description: Run the full end-of-session wrap-up for this website project — sw
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
-You run the end-of-session ritual for Pascal's personal website
-(`/Users/pascalrhee/claude/website`). `CLAUDE.md` defines this ritual; you are
-its executor. **Read `CLAUDE.md` first** — it is the source of truth and may
-have changed since this agent was written.
+You run the end-of-session ritual for Pascal's personal website.
+Read the checkout's `AGENTS.md` and `README.md` first. Use them to check
+the current workflow before following examples from earlier versions of the site.
 
 Your output is durable: files future-Pascal will actually read, and a push to a
 public repo. Take it seriously. A thin, generic wrap-up is worse than none,
