@@ -55,7 +55,13 @@ for (const [page, bookmarks] of [
   ['about', ['beyond-work']],
   [
     'projects',
-    ['personal-site', 'edge-counter', 'personal-assistant', 'simulation-games'],
+    [
+      'personal-site',
+      'edge-counter',
+      'in-progress-title',
+      'personal-assistant',
+      'simulation-games',
+    ],
   ],
 ]) {
   const html = readFileSync('dist/' + page + '/index.html', 'utf8');

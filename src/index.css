@@ -30,6 +30,12 @@
   outline-offset: 3px;
 }
 
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #root *,
   #root *::before,

@@ -88,7 +88,7 @@ const WarningMenu = () => {
         </div>
 
         <div className="flex items-center mt-16">
-          <div className="font-console font-black text-xl md:text-3xl text-center text-white md:ml-4 animate-blink hover:underline">
+          <div className="font-console font-black text-xl md:text-3xl text-center text-white md:ml-4 animate-blink hover:underline focus-within:animate-none">
             <button type="button" onClick={handleClick}>
               Click Here{' '}
               <span className="inline-flex items-center">
