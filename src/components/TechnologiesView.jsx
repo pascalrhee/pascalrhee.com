@@ -35,10 +35,11 @@ const TechnologiesView = () => {
 
   return (
     <div
-      className={`bg-blue-950 w-full h-screen ${
+      className={`flex min-h-screen w-full flex-col bg-blue-950 ${
         isShortScreen ? 'pt-2' : 'pt-10'
       }`}
     >
+      <h1 className="sr-only">Skills</h1>
       <div
         className={`flex flex-col font-mono text-white ${
           isShortScreen ? 'md:text-[3vh] text-sm' : 'md:text-[2.1vw] text-xl'
@@ -101,13 +102,13 @@ const TechnologiesView = () => {
         </div>
 
         {/* Frameworks and Libraries */}
-        <h1
+        <h2
           className={`text-center transition-opacity duration-700 ${
             currentStep >= 7 ? 'opacity-100' : 'opacity-0'
           }`}
         >
           Frameworks and Libraries:
-        </h1>
+        </h2>
         <div className="flex space-x-2">
           <span
             className={`${
@@ -139,13 +140,13 @@ const TechnologiesView = () => {
         </div>
 
         {/* Database Management Systems */}
-        <h3
+        <h2
           className={`text-center transition-opacity duration-700 ${
             currentStep >= 11 ? 'opacity-100' : 'opacity-0'
           }`}
         >
           Database Management Systems:
-        </h3>
+        </h2>
         <div className="flex space-x-2">
           <span
             className={`${
@@ -168,13 +169,13 @@ const TechnologiesView = () => {
         </div>
 
         {/* Other Tools */}
-        <h4
+        <h2
           className={`text-center transition-opacity duration-700 ${
             currentStep >= 14 ? 'opacity-100' : 'opacity-0'
           }`}
         >
           Other Tools:
-        </h4>
+        </h2>
         <div className="flex space-x-2">
           <span
             className={`${

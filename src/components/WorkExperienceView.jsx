@@ -91,7 +91,7 @@ const WorkExperienceView = () => {
       </div>
 
       {/* Línea de tiempo horizontal */}
-      <div className="flex-grow px-4 pb-44 md:pb-0">
+      <div className="flex-grow px-4">
         <div className="w-full max-w-7xl mx-auto">
           <div ref={timelineRef} className="relative">
             {/* Línea horizontal principal */}
@@ -149,9 +149,7 @@ const WorkExperienceView = () => {
         </div>
       </div>
 
-      <div className="mt-auto">
-        <ViewFooter />
-      </div>
+      <ViewFooter />
     </div>
   );
 };

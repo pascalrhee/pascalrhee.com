@@ -4,33 +4,37 @@ import { IoWarningSharp } from 'react-icons/io5';
 import { PiMouseLeftClickFill } from 'react-icons/pi';
 import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { profileLinks } from '../profileLinks';
 import { playCue } from '../sound';
 
 const WarningMenu = () => {
   const [fadeOutBackground, setFadeOutBackground] = useState(false);
+  const [starting, setStarting] = useState(false);
   const contentRef = useRef();
+  const { contextSafe } = useGSAP({ scope: contentRef });
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
 
-  const handleClick = () => {
+  const handleClick = contextSafe(() => {
+    setStarting(true);
     playCue('open');
     if (reducedMotion) {
       navigate('/main-menu');
       return;
     }
-    gsap.to(contentRef.current, {
-      opacity: 0,
-      duration: 0.5,
-      onComplete: () => {
-        // Esperar 2 segundos antes de cambiar el fondo
-        setTimeout(() => {
+    gsap
+      .timeline()
+      .to(contentRef.current, { opacity: 0, duration: 0.5 })
+      .call(
+        () => {
           setFadeOutBackground(true);
-          navigate('/main-menu'); // Navegar después de la animación
-        }, 1000);
-      },
-    });
-  };
+          navigate('/main-menu');
+        },
+        [],
+        '+=1',
+      );
+  });
 
   return (
     <div
@@ -89,7 +93,7 @@ const WarningMenu = () => {
 
         <div className="flex items-center mt-16">
           <div className="font-console font-black text-xl md:text-3xl text-center text-white md:ml-4 animate-blink hover:underline focus-within:animate-none">
-            <button type="button" onClick={handleClick}>
+            <button type="button" disabled={starting} onClick={handleClick}>
               Click Here{' '}
               <span className="inline-flex items-center">
                 <PiMouseLeftClickFill />

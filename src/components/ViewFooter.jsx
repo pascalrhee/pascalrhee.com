@@ -14,7 +14,7 @@ const ViewFooter = () => {
   return (
     <footer
       className={[
-        'fixed bottom-0 left-0 w-full flex justify-center items-center ec-striped-bg bg-gray-100 border-t-2 border-gray-700',
+        'sticky bottom-0 z-30 mt-auto w-full flex justify-center items-center ec-striped-bg bg-gray-100 border-t-2 border-gray-700',
         isMdOrLarger ? 'md:py-[3.3vw]' : 'md:py-[4vh]',
         'py-8 md:gap-36 gap-2',
       ].join(' ')}

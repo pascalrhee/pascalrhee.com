@@ -44,7 +44,7 @@ assert.match(
   headers,
   /\/assets\/\*\n  Cache-Control: public, max-age=31536000, immutable/,
 );
-for (const license of ['wii-portfolio', 'e1234']) {
+for (const license of ['wii-portfolio', 'e1234', 'icon-artwork']) {
   const file = 'licenses/' + license + '.txt';
   assert.deepEqual(
     readFileSync('dist/' + file),
@@ -73,6 +73,10 @@ for (const [page, bookmarks] of [
     );
   }
 }
+assert.match(
+  readFileSync('dist/licenses/dependencies.txt', 'utf8'),
+  /\breact-icons\b/,
+);
 const home = readFileSync('dist/index.html', 'utf8');
 assert.match(
   home,
