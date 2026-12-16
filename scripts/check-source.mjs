@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 
@@ -32,19 +31,4 @@ for (const file of new Set(files)) {
 }
 console.log(
   'PASS: tracked/pending files contain no known high-signal secret patterns.',
-);
-
-const manifest = JSON.parse(
-  readFileSync('vendor/21st/source-hashes.json', 'utf8'),
-);
-for (const [file, expected] of Object.entries(manifest)) {
-  const bytes = readFileSync(`vendor/21st/${file}`);
-  assert.equal(
-    createHash('sha256').update(bytes).digest('hex'),
-    expected.sha256,
-    `Vendor source/license changed: ${file}; verify upstream provenance.`,
-  );
-}
-console.log(
-  'PASS: upstream component and license hashes match provenance manifest.',
 );

@@ -1,65 +1,33 @@
 # pascalrhee.com
 
-Pascal Rhee’s personal website. Live at [pascalrhee.com](https://pascalrhee.com).
+Pascal Rhee’s [personal portfolio](https://pascalrhee.com) uses a React console menu with placeholder project and résumé content. Vite builds the console assets and the static About and Projects pages. Cloudflare Workers Assets serves both.
 
-## Architecture
+## Local development
 
-- Astro builds three static HTML routes; no React runtime, client framework, or public Astro server.
-- Shared layouts and small Astro components, scoped component styles and a global design system.
-- Cloudflare Workers Assets serves the output. The Worker retires old `/api/*` routes with HTTP 410; it does not access KV. Existing KV data/binding is retained, untouched.
-- Fonts are self-hosted. Adapted UI components and their original MIT licenses/provenance are in `vendor/21st/`.
-- `scripts/security-headers.mjs` generates a CSP from the exact built inline-script bytes. Inline styles remain allowed for generated CSS and interactive styles; inline scripts and eval are not broadly allowed.
+Use the Node version in .nvmrc (22, at least 22.12).
 
-## Development
-
-Use the Node version in `.nvmrc` (22, at least 22.12).
-
-```sh
+~~~sh
 npm ci
 npm run setup:hooks
 npm run dev
-```
+~~~
 
-Astro preview is for the static interface. Test Worker routing and security headers with `npx wrangler dev`; this uses local bindings unless explicitly configured otherwise.
+Vite reloads the local console as you edit. To test the production routes, redirects, and headers locally, run npm run build, then npx wrangler dev.
 
-## Verification before a push
+## From local changes to the live site
 
-```sh
-npm run format
-npm run verify:release
-npx wrangler deploy --dry-run
-```
+1. Work on a task branch. Before pushing, run npm ci, npm run verify:release, and npx wrangler deploy --dry-run.
+2. Push the branch and open a GitHub draft PR. The Verify check runs the release gate. Cloudflare posts a hosted preview for the commit so you can test it in a browser.
+3. When the checks and preview pass, an authorized merge into protected main starts the Cloudflare production build. The Worker build also runs the release gate.
+4. Confirm the exact merge commit and Cloudflare build, then verify the public routes, redirects, API retirement, security headers, and console interactions on the domain.
 
-`verify` runs formatting, a narrow secret-pattern guard, Astro/TypeScript diagnostics, a fresh static build, interaction/API tests, route/semantic/link checks, CSP-hash checks, and HTML/JavaScript size budgets. `verify:release` also requires the dependency audit to pass at high severity. A failed/unavailable audit blocks release; review the cause rather than bypassing the gate.
+The release gate checks formatting, secret patterns, Worker types and behavior, published routes and bookmarks, security policy, asset budgets, and dependency advisories at high severity. The pre-push hook requires a clean checkout of the revision being pushed. For UI changes, also check desktop and mobile, keyboard focus, reduced motion, JavaScript disabled, and browser-console errors.
 
-For each change, write acceptance criteria before implementation and record command results plus remaining limitations in the PR. UI changes additionally require desktop/mobile, keyboard navigation, reduced motion, JavaScript-disabled navigation and browser-console checks. Automated DOM checks are not a full accessibility audit or a substitute for visual review.
+## Site structure
 
-GitHub Actions runs the same gate on PRs and main with read-only permissions. Main is protected: changes require a pull request, the GitHub Actions `verify` check, and an up-to-date branch. Admin bypass, force pushes, and branch deletion are disabled. Run `npm run setup:hooks` once per clone to install the checked-in pre-push hook. It requires a clean tree, checks that the pushed revision is HEAD, and runs the release gate. Hooks can be bypassed; server-side branch protection remains the stronger control.
+- src/components/ contains the console screens, and src/profileLinks.js holds the GitHub and LinkedIn URLs.
+- public/_redirects lists the exact console routes and redirects old Writing URLs to About. The public About and Projects pages keep their existing section bookmarks and work with JavaScript off.
+- src/worker/index.ts returns HTTP 410 for retired API routes. The existing Cloudflare KV binding is retained for the historical data.
+- scripts/security-headers.mjs generates the CSP and immutable cache headers for the hashed assets. The distribution check caps JavaScript at 120 KiB gzip and HTML at 30 KiB gzip per page.
 
-## Deployment
-
-Main is connected to Cloudflare Workers Builds and auto-deploys. Do not push/merge unreviewed main changes.
-
-```sh
-npm run deploy
-```
-
-Wrangler's custom build hook runs `npm run verify:release` before packaging/upload, including when Cloudflare invokes `npx wrangler deploy` directly. This prevents deployment after a failing gate rather than depending on a separate CI job to finish first. Do not bypass the custom build verification.
-
-After release, verify the exact remote commit, the Cloudflare build outcome, all three live routes and retired Writing redirects, security headers, retired API status, and browser interactions. A successful local build or Git push alone is not deployment confirmation.
-
-## Dependency policy
-
-Use the committed lockfile and `npm ci`; review dependency updates rather than using `npm audit fix --force`. The `sharp: 0.35.5` override patches GHSA-wq5f-xc86-pv6w in the development-only Wrangler/Miniflare image tooling. Remove it when upstream's dependency includes the fix, and retest. None of these image-processing packages is deployed as an Astro server.
-
-## Layout
-
-- `src/pages/`: routes and content
-- `src/layouts/`: common shells
-- `src/components/`: small UI components
-- `src/styles/global.css`: design system/responsive styles
-- `src/worker/index.ts`: static fallback and retired API response
-- `tests/`: interaction and Worker tests
-- `scripts/`: build/release checks
-- `vendor/`: upstream UI sources/licenses, excluded from typechecking
-- `journal/`, `plans/`: historical project notes
+The console is adapted from Tobias Echenique’s [MIT-licensed Wii portfolio](https://github.com/tobieche110/wii-portfolio). The [MIT notice](public/licenses/wii-portfolio.txt) and [E1234 font license](public/licenses/e1234.txt) ship with the [icon artwork notices](public/licenses/icon-artwork.txt) and the [bundled dependency notices](https://pascalrhee.com/licenses/dependencies.txt). The interface uses original chimes and a hand cursor drawn for this portfolio.

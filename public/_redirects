@@ -1,2 +1,10 @@
 /writing /about/ 301
+/main-menu/ /main-menu 308
+/about-me/ /about-me 308
+/technologies-view/ /technologies-view 308
+/work-experience/ /work-experience 308
+/main-menu / 200
+/about-me / 200
+/technologies-view / 200
+/work-experience / 200
 /writing/* /about/ 301

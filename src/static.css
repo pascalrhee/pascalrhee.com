@@ -1,0 +1,54 @@
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  background: #fff;
+  color: #173859;
+  font:
+    600 1rem system-ui,
+    sans-serif;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.static-page {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  background: #f3f6f8;
+  color: #173859;
+  font:
+    1rem / 1.6 system-ui,
+    sans-serif;
+}
+
+.static-page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.static-page a {
+  color: #075d7d;
+  text-decoration: underline;
+}
+
+.static-page h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.static-page h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.static-page section {
+  margin: 1.25rem 0;
+}
